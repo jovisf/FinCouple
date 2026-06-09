@@ -1,0 +1,36 @@
+{
+  "base": {
+    "light": "Flat 2D cartoon character, front-facing, neutral expression, light skin tone, rounded shapes, clean outlines, white background, no gradients, Duolingo-inspired art style, 512x512",
+    "medium": "Flat 2D cartoon character, front-facing, neutral expression, medium skin tone, rounded shapes, clean outlines, white background, no gradients, Duolingo-inspired art style, 512x512",
+    "dark": "Flat 2D cartoon character, front-facing, neutral expression, dark skin tone, rounded shapes, clean outlines, white background, no gradients, Duolingo-inspired art style, 512x512"
+  },
+  "outfit": {
+    "starter": "Flat 2D cartoon avatar outfit, starter tier simple clothes, basic t-shirt and jeans, isolated on white background, Duolingo-inspired art style, flat design, 512x512",
+    "casual": "Flat 2D cartoon avatar outfit, casual tier clothes, nice sweater and sneakers, isolated on white background, Duolingo-inspired art style, flat design, 512x512",
+    "comfortable": "Flat 2D cartoon avatar outfit, comfortable tier stylish clothes, cozy jacket and boots, isolated on white background, Duolingo-inspired art style, flat design, 512x512",
+    "thriving": "Flat 2D cartoon avatar outfit, thriving tier luxury clothing, elegant coat, isolated on white background, Duolingo-inspired art style, flat design, 512x512"
+  },
+  "expression": {
+    "thriving": "Flat 2D cartoon character facial expression, extremely happy smiling face, thriving state, isolated on white background, Duolingo-inspired art style, 512x512",
+    "stable": "Flat 2D cartoon character facial expression, content calm smiling face, stable state, isolated on white background, Duolingo-inspired art style, 512x512",
+    "stressed": "Flat 2D cartoon character facial expression, worried stressed face, sweating, isolated on white background, Duolingo-inspired art style, 512x512",
+    "recovering": "Flat 2D cartoon character facial expression, hopeful relieved smile, recovering state, isolated on white background, Duolingo-inspired art style, 512x512",
+    "celebrating": "Flat 2D cartoon character facial expression, excited celebrating face with open mouth, isolated on white background, Duolingo-inspired art style, 512x512",
+    "waiting": "Flat 2D cartoon character facial expression, patient waiting neutral face, isolated on white background, Duolingo-inspired art style, 512x512",
+    "incomplete": "Flat 2D cartoon character facial expression, sad incomplete face, isolated on white background, Duolingo-inspired art style, 512x512"
+  },
+  "environment": {
+    "stressed": "Cozy but cluttered small apartment interior, warm amber tones, slight chaos, illustrated background scene, no characters, flat style, 1920x1080",
+    "incomplete": "Empty sparse apartment room, cold blue tones, missing furniture, illustrated background scene, no characters, flat style, 1920x1080",
+    "stable": "Neat comfortable apartment interior, balanced tones, clean organized room, illustrated background scene, no characters, flat style, 1920x1080",
+    "celebrating": "Festive decorated apartment room, warm lights, party banners and confetti, illustrated background scene, no characters, flat style, 1920x1080",
+    "thriving": "Bright modern apartment, large window, plants, golden hour light, illustrated background scene, no characters, uplifting mood, flat style, 1920x1080"
+  },
+  "companion": {
+    "seedling": "Flat 2D cartoon companion, tiny seedling in a small pot, isolated on white background, Duolingo-inspired art style, 512x512",
+    "sprout": "Flat 2D cartoon companion, small green sprout in a pot, isolated on white background, Duolingo-inspired art style, 512x512",
+    "growing": "Flat 2D cartoon companion, growing leafy plant in a pot, isolated on white background, Duolingo-inspired art style, 512x512",
+    "blooming": "Flat 2D cartoon companion, beautiful blooming flower plant in a pot, isolated on white background, Duolingo-inspired art style, 512x512",
+    "thriving": "Flat 2D cartoon companion, giant thriving healthy green plant/pet, isolated on white background, Duolingo-inspired art style, 512x512"
+  }
+}

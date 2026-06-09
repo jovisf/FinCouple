@@ -1,0 +1,111 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PARTNER_A
+  PARTNER_B
+}
+
+enum BudgetCategory {
+  FIXED
+  FOOD
+  LIFESTYLE
+  EACH
+  INVESTMENT
+}
+
+enum SavingsGoalType {
+  EMERGENCY_FUND
+  HOME_DOWN_PAYMENT
+  DEBT_PAYOFF
+  CUSTOM
+}
+
+enum ImpulsePauseStatus {
+  PENDING
+  CANCELLED
+  CONFIRMED
+}
+
+model User {
+  id         String @id @default(uuid())
+  email      String @unique
+  name       String
+  avatarName String
+  skinTone   String
+  role       Role
+  coupleId   String
+
+  couple         Couple          @relation(fields: [coupleId], references: [id])
+  budgetEntries  BudgetEntry[]
+}
+
+model Couple {
+  id              String   @id @default(uuid())
+  shareableCode   String   @unique
+  inviteExpiresAt DateTime
+
+  users           User[]
+  budgetEntries   BudgetEntry[]
+  savingsGoals    SavingsGoal[]
+  monthlyReviews  MonthlyReview[]
+  impulsePauses   ImpulsePause[]
+}
+
+model BudgetEntry {
+  id             String         @id @default(uuid())
+  category       BudgetCategory
+  amount         Float
+  merchant       String
+  loggedByUserId String
+  date           DateTime
+  isPrivate      Boolean
+  coupleId       String
+
+  loggedByUser   User   @relation(fields: [loggedByUserId], references: [id])
+  couple         Couple @relation(fields: [coupleId], references: [id])
+}
+
+model SavingsGoal {
+  id                      String          @id @default(uuid())
+  type                    SavingsGoalType
+  targetAmount            Float
+  currentAmount           Float
+  projectedCompletionDate DateTime
+  monthlyContribution     Float
+  coupleId                String
+
+  couple Couple @relation(fields: [coupleId], references: [id])
+}
+
+model MonthlyReview {
+  id                String  @id @default(uuid())
+  month             Int
+  year              Int
+  partnerACompleted Boolean
+  partnerBCompleted Boolean
+  reflectionsJson   Json
+  coupleId          String
+
+  couple Couple @relation(fields: [coupleId], references: [id])
+}
+
+model ImpulsePause {
+  id        String             @id @default(uuid())
+  amount    Float
+  merchant  String
+  status    ImpulsePauseStatus
+  expiresAt DateTime
+  coupleId  String
+
+  couple Couple @relation(fields: [coupleId], references: [id])
+}

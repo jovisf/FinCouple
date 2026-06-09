@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "@fincouple/ui/styles.css";
+
+@theme {
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+  --color-violet-deep: #7C3AED;
+  --color-amber-warm: #D97706;
+
+  --font-display: var(--font-display), 'Nunito', sans-serif;
+  --font-sans: var(--font-sans), 'Inter', sans-serif;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
