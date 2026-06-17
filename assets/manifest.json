@@ -1,0 +1,23 @@
+{
+  "thriving": {
+    "expression": "assets/expression/happy.png"
+  },
+  "stable": {
+    "expression": "assets/expression/happy.png"
+  },
+  "stressed": {
+    "expression": "assets/expression/angry.png"
+  },
+  "recovering": {
+    "expression": "assets/expression/happy.png"
+  },
+  "celebrating": {
+    "expression": "assets/expression/happy.png"
+  },
+  "waiting": {
+    "expression": "assets/expression/sleeping.png"
+  },
+  "incomplete": {
+    "expression": "assets/expression/crying.png"
+  }
+}

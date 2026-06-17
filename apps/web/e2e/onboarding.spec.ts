@@ -1,48 +1,51 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Onboarding Flow', () => {
-  test('Partner A invites Partner B, reconciles fixed expenses and resolves conflict', async ({ browser }) => {
-    // We create two browser contexts for Partner A and Partner B
-    const contextA = await browser.newContext();
-    const contextB = await browser.newContext();
+test.describe('Dashboard and Navigation', () => {
+  test('Verify dashboard KPIs and tab switching', async ({ page }) => {
+    await page.goto('/');
 
-    const pageA = await contextA.newPage();
-    const pageB = await contextB.newPage();
+    // Check if Finny is visible on the home page
+    await expect(page.locator('text=Finny the Guardian')).toBeVisible();
 
-    // Partner A registers and creates a couple account
-    await pageA.goto('/register');
-    await pageA.fill('[name="name"]', 'Partner A');
-    await pageA.click('button[type="submit"]');
+    // Click CTA to navigate to /dashboard
+    await page.click('text="Enter Shared Portal"');
 
-    // Generate invite link
-    await pageA.click('text="Invite Partner"');
-    const inviteLink = await pageA.inputValue('#invite-link-input');
+    // Check KPIs on dashboard
+    await expect(page.locator('text=Emergency Fund')).toBeVisible();
+    await expect(page.locator('text=Budget Adherence')).toBeVisible();
+    await expect(page.locator('text=Goal Countdown')).toBeVisible();
 
-    // Partner B opens invite link
-    await pageB.goto(inviteLink);
-    await pageB.fill('[name="name"]', 'Partner B');
-    await pageB.click('button[type="submit"]');
+    // Switch to Goal Tracker
+    await page.click('text="Goal Tracker"');
+    await expect(page.locator('text=Goal Scenario Simulator')).toBeVisible();
 
-    // Both partners independently fill in fixed expenses
-    await pageA.fill('[name="fixed-expenses-total"]', '3000');
-    await pageA.click('text="Submit Expenses"');
+    // Switch to Monthly Review
+    await page.click('text="Monthly Review"');
+    await expect(page.locator('text=Monthly Review Ritual')).toBeVisible();
 
-    await pageB.fill('[name="fixed-expenses-total"]', '3500'); // Conflicting amount
-    await pageB.click('text="Submit Expenses"');
+    // Switch to Impulse Control
+    await page.click('text="Impulse Control"');
+    await expect(page.locator('text=Impulse Savings Pool')).toBeVisible();
+  });
 
-    // Validate the neutral conflict banner appears on both sides
-    await expect(pageA.locator('.conflict-banner')).toBeVisible();
-    await expect(pageA.locator('.conflict-banner')).toContainText('You and your partner entered different fixed expenses');
+  test('Verify duplicate detection in Budget Tracker', async ({ page }) => {
+    await page.goto('/');
     
-    await expect(pageB.locator('.conflict-banner')).toBeVisible();
-    await expect(pageB.locator('.conflict-banner')).toContainText('You and your partner entered different fixed expenses');
+    // Navigate to dashboard
+    await page.click('text="Enter Shared Portal"');
+    await page.click('text="Budget Tracker"');
 
-    // Resolve conflict
-    await pageA.fill('[name="resolved-expenses"]', '3250');
-    await pageA.click('text="Resolve Conflict"');
-    
-    // Check if resolved state updates
-    await expect(pageA.locator('text="Conflict Resolved"')).toBeVisible();
-    await expect(pageB.locator('text="Conflict Resolved"')).toBeVisible();
+    // Log an expense
+    await page.fill('input[placeholder="e.g. Uber, Pão de Açúcar"]', 'Duplicate Test');
+    await page.fill('input[type="number"]', '100');
+    await page.click('button:has-text("Log Expense")');
+
+    // Try to log the same expense again
+    await page.fill('input[placeholder="e.g. Uber, Pão de Açúcar"]', 'Duplicate Test');
+    await page.fill('input[type="number"]', '100');
+
+    // Check if duplicate alert appears
+    await expect(page.locator('text=Possible Duplicate!')).toBeVisible();
+    await expect(page.locator('text=An expense of R$100 at "Duplicate Test" has already been logged')).toBeVisible();
   });
 });

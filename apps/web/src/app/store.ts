@@ -250,6 +250,28 @@ export function useAppStore() {
     }))
   }
 
+  const addGoal = (
+    title: string,
+    targetAmount: number,
+    monthlyContribution: number,
+    type: SavingsGoal["type"] = "CUSTOM"
+  ) => {
+    const newGoal: SavingsGoal = {
+      id: `g_${Date.now()}`,
+      type,
+      title,
+      targetAmount,
+      currentAmount: 0,
+      monthlyContribution,
+      extraContribution: 0,
+    }
+    setState((prev) => ({
+      ...prev,
+      goals: [...prev.goals, newGoal],
+    }))
+    return newGoal
+  }
+
   const setThreshold = (val: number) => {
     setState((prev) => ({ ...prev, impulseThreshold: val }))
   }
@@ -495,6 +517,7 @@ export function useAppStore() {
     deleteTransaction,
     updateGoalExtra,
     updateGoalCurrent,
+    addGoal,
     setThreshold,
     addImpulsePurchase,
     resolveImpulsePurchase,

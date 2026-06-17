@@ -118,7 +118,7 @@ export function BudgetView({
     // Reset inputs
     setMerchant("")
     setAmount("")
-    setIsPrivate(false)
+    setIsPrivate(category === "Each")
     setIsDuplicate(false)
   }
 
@@ -273,8 +273,8 @@ export function BudgetView({
         {/* Log Form */}
         <Card className="md:col-span-1 p-2">
           <CardHeader>
-            <CardTitle className="text-lg">Log Expense</CardTitle>
-            <CardDescription>Enter details to update your shared sheets.</CardDescription>
+            <CardTitle className="text-lg text-white">Log Expense</CardTitle>
+            <CardDescription className="text-white">Enter details to update your shared sheets.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -329,7 +329,15 @@ export function BudgetView({
                 <label className="text-xs font-medium text-slate-500 font-sans">Category</label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as Transaction["category"])}
+                  onChange={(e) => {
+                    const selectedCategory = e.target.value as Transaction["category"]
+                    setCategory(selectedCategory)
+                    if (selectedCategory === "Each") {
+                      setIsPrivate(true)
+                    } else {
+                      setIsPrivate(false)
+                    }
+                  }}
                   className="w-full h-10 rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-sm font-sans focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:border-slate-800 dark:bg-slate-950"
                 >
                   <option value="Fixed">Fixed Expense</option>
@@ -341,7 +349,13 @@ export function BudgetView({
               </div>
 
               {/* Private Purchase Toggle */}
-              <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950">
+              <label 
+                className={`flex items-center justify-between p-3 rounded-lg border bg-slate-50/50 dark:bg-slate-950 select-none transition-all ${
+                  category === "Each" 
+                    ? "border-violet-200 dark:border-violet-900/50 cursor-pointer hover:bg-violet-50/20 dark:hover:bg-violet-950/20" 
+                    : "border-slate-200 dark:border-slate-800 opacity-50 cursor-not-allowed"
+                }`}
+              >
                 <div className="flex items-center gap-2">
                   {isPrivate ? (
                     <Lock className="w-4 h-4 text-violet-600" />
@@ -358,9 +372,9 @@ export function BudgetView({
                   checked={isPrivate}
                   disabled={category !== "Each"}
                   onChange={(e) => setIsPrivate(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#7C3AED] focus:ring-[#7C3AED] dark:border-slate-800"
+                  className="w-4 h-4 rounded text-[#7C3AED] focus:ring-[#7C3AED] dark:border-slate-800 cursor-pointer disabled:cursor-not-allowed"
                 />
-              </div>
+              </label>
 
               <Button type="submit" className="w-full gap-2">
                 <Plus className="w-4 h-4" />
@@ -374,8 +388,8 @@ export function BudgetView({
         <Card className="md:col-span-2 p-2">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-lg">Ledger & Transaction Log</CardTitle>
-              <CardDescription>Real-time list of inputs entered by both partners.</CardDescription>
+              <CardTitle className="text-lg text-white">Ledger & Transaction Log</CardTitle>
+              <CardDescription className="text-white">Real-time list of inputs entered by both partners.</CardDescription>
             </div>
             <div className="text-[10px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full font-sans">
               Viewing as <strong className="text-[#7C3AED]">{currentUser}</strong>

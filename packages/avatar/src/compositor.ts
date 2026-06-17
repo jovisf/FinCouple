@@ -3,15 +3,15 @@ export interface AvatarManifest {
     base?: string;
     outfit?: string;
     environment?: string;
-    expressions?: string;
+    expression?: string;
     companion?: string;
   };
 }
 
-export type LayerName = 'environment' | 'base' | 'outfit' | 'expressions' | 'companion';
+export type LayerName = 'environment' | 'base' | 'outfit' | 'expression' | 'companion';
 
 // Draw order matters: back to front
-const LAYER_ORDER: LayerName[] = ['environment', 'base', 'outfit', 'expressions', 'companion'];
+const LAYER_ORDER: LayerName[] = ['expression'];
 
 export class AvatarCompositor {
   private canvas: HTMLCanvasElement;
@@ -43,7 +43,10 @@ export class AvatarCompositor {
       // Handle optional basePath, ensure no double slashes
       const cleanBasePath = this.basePath ? this.basePath.replace(/\\/g, '/') : '';
       const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
-      const fullSrc = cleanBasePath ? `${cleanBasePath}/${cleanSrc}` : src;
+      let fullSrc = src;
+      if (cleanBasePath) {
+        fullSrc = cleanBasePath.endsWith('/') ? `${cleanBasePath}${cleanSrc}` : `${cleanBasePath}/${cleanSrc}`;
+      }
       img.src = fullSrc;
     });
   }

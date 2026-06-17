@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Slider, triggerConfettiPop } from "@fincouple/ui"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Slider, triggerConfettiPop, Modal, Input } from "@fincouple/ui"
 import { AppState, SavingsGoal } from "../store"
 import { 
   Home, 
@@ -20,15 +20,22 @@ interface GoalViewProps {
   state: AppState
   updateGoalExtra: (goalId: string, value: number) => void
   updateGoalCurrent: (goalId: string, value: number) => void
+  addGoal: (title: string, targetAmount: number, monthlyContribution: number) => any
 }
 
 export function GoalView({
   state,
   updateGoalExtra,
   updateGoalCurrent,
+  addGoal,
 }: GoalViewProps) {
   const { goals } = state
   const [selectedGoalId, setSelectedGoalId] = useState<string>(goals[1]?.id || goals[0]?.id)
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [newGoalTitle, setNewGoalTitle] = useState("")
+  const [newGoalTarget, setNewGoalTarget] = useState("")
+  const [newGoalMonthly, setNewGoalMonthly] = useState("")
 
   const selectedGoal = goals.find((g) => g.id === selectedGoalId) || goals[0]
 
@@ -68,6 +75,23 @@ export function GoalView({
     if (selectedGoal) {
       updateGoalExtra(selectedGoal.id, val[0])
     }
+  }
+
+  const handleCreateGoal = (e: React.FormEvent) => {
+    e.preventDefault()
+    const targetVal = parseFloat(newGoalTarget)
+    const monthlyVal = parseFloat(newGoalMonthly)
+    if (!newGoalTitle.trim() || isNaN(targetVal) || targetVal <= 0 || isNaN(monthlyVal) || monthlyVal < 0) return
+
+    const newGoal = addGoal(newGoalTitle.trim(), targetVal, monthlyVal)
+    if (newGoal) {
+      setSelectedGoalId(newGoal.id)
+    }
+    
+    setNewGoalTitle("")
+    setNewGoalTarget("")
+    setNewGoalMonthly("")
+    setIsModalOpen(false)
   }
 
   const triggerMilestoneCelebrate = (percent: number) => {
@@ -120,9 +144,12 @@ export function GoalView({
           )
         })}
 
-        {/* Custom goal card placeholder */}
-        <Card className="p-4 border-dashed border-2 border-slate-300 dark:border-slate-700 flex items-center justify-center cursor-not-allowed opacity-60">
-          <div className="flex items-center gap-2 text-slate-400">
+        {/* Create custom goal card */}
+        <Card 
+          onClick={() => setIsModalOpen(true)}
+          className="p-4 border-dashed border-2 border-slate-300 dark:border-slate-700 flex items-center justify-center cursor-pointer hover:border-[#7C3AED]/50 hover:bg-slate-50/20 dark:hover:bg-slate-900/20 transition-all"
+        >
+          <div className="flex items-center gap-2 text-[#7C3AED] dark:text-violet-400">
             <Plus className="w-4 h-4" />
             <span className="text-xs font-bold font-display">Create Custom Goal</span>
           </div>
@@ -137,10 +164,10 @@ export function GoalView({
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[#7C3AED]" />
+                  <Sparkles className="w-5 h-5 text-white" />
                   Goal Scenario Simulator
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-white">
                   Drag the slider to see how contributing extra savings trims the timeline for your "{selectedGoal.title}".
                 </CardDescription>
               </CardHeader>
@@ -222,7 +249,7 @@ export function GoalView({
                 </div>
 
               </CardContent>
-              <CardFooter className="justify-between border-t border-slate-100 dark:border-slate-900 pt-6">
+              {/* <CardFooter className="justify-between border-t border-slate-100 dark:border-slate-900 pt-6">
                 <p className="text-[10px] text-slate-400 font-sans">
                   Velocity increases trigger avatar state updates!
                 </p>
@@ -230,7 +257,7 @@ export function GoalView({
                   <Flame className="w-3.5 h-3.5" />
                   Confetti Pop Test
                 </Button>
-              </CardFooter>
+              </CardFooter> */}
             </Card>
           </div>
 
@@ -284,6 +311,71 @@ export function GoalView({
           </div>
         </div>
       )}
+
+      {/* Create Custom Goal Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false)
+          setNewGoalTitle("")
+          setNewGoalTarget("")
+          setNewGoalMonthly("")
+        }}
+        title="Create Custom Goal"
+        description="Add a new financial goal to track together."
+      >
+        <form onSubmit={handleCreateGoal} className="space-y-4 pt-2">
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-slate-500 font-sans">Goal Title / Name</label>
+            <Input
+              type="text"
+              placeholder="e.g. Travel to Europe, New Car"
+              value={newGoalTitle}
+              onChange={(e) => setNewGoalTitle(e.target.value)}
+              required
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-slate-500 font-sans">Target Amount (R$)</label>
+              <Input
+                type="number"
+                min="1"
+                placeholder="e.g. 15000"
+                value={newGoalTarget}
+                onChange={(e) => setNewGoalTarget(e.target.value)}
+                required
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-slate-500 font-sans">Monthly Contribution (R$)</label>
+              <Input
+                type="number"
+                min="0"
+                placeholder="e.g. 500"
+                value={newGoalMonthly}
+                onChange={(e) => setNewGoalMonthly(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setIsModalOpen(false)
+                setNewGoalTitle("")
+                setNewGoalTarget("")
+                setNewGoalMonthly("")
+              }}
+            >
+              Cancel
+            </Button>
+            <Button type="submit">Create Goal</Button>
+          </div>
+        </form>
+      </Modal>
 
     </div>
   )

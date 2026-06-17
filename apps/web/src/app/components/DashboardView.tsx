@@ -124,7 +124,7 @@ export function DashboardView({
       {/* Top Controls Row */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
         {/* User Switcher */}
-        <div className="flex items-center gap-2">
+        {/* <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-sans">Active User:</span>
           <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
             <button
@@ -148,7 +148,7 @@ export function DashboardView({
               Pedro (Partner)
             </button>
           </div>
-        </div>
+        </div> */}
 
         {/* Realtime Presence Toggler (Supabase Realtime Demonstration) */}
         <div className="flex items-center gap-3">

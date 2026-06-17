@@ -1,41 +1,47 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Budget Tracker', () => {
-  test('Verify logging and private "Each" budget masking', async ({ browser }) => {
-    const contextA = await browser.newContext();
-    const contextB = await browser.newContext();
+  test('Verify logging and private "Each" budget masking', async ({ page }) => {
+    // Go to home
+    await page.goto('/');
 
-    const pageA = await contextA.newPage();
-    const pageB = await contextB.newPage();
+    // Enter Dashboard
+    await page.click('text="Enter Shared Portal"');
 
-    // Login logic for both (mocked by direct navigation to budget page)
-    await pageA.goto('/budget');
-    await pageB.goto('/budget');
+    // Navigate to budget tab
+    await page.click('text="Budget Tracker"');
 
-    // Partner A logs a generic expense
-    await pageA.click('text="Log Expense"');
-    await pageA.fill('input[name="amount"]', '50');
-    await pageA.selectOption('select[name="category"]', 'Food');
-    await pageA.click('button[type="submit"]');
+    // Partner A (Maria by default) logs a generic expense
+    await page.fill('input[placeholder="e.g. Uber, Pão de Açúcar"]', 'Test Grocery');
+    await page.fill('input[type="number"]', '50');
+    await page.selectOption('select', 'Food');
+    await page.click('button:has-text("Log Expense")');
 
-    // Verify it appears for Partner B with metadata
-    await expect(pageB.locator('.expense-item')).toContainText('Logged by Partner A');
-    await expect(pageB.locator('.expense-item')).toContainText('$50');
+    // Verify it appears in the table
+    await expect(page.locator('table')).toContainText('Test Grocery');
+    await expect(page.locator('table')).toContainText('R$50,00');
 
-    // Partner A logs a private 'Each' expense
-    await pageA.click('text="Log Expense"');
-    await pageA.fill('input[name="amount"]', '100');
-    await pageA.fill('input[name="description"]', 'Secret Gift');
-    await pageA.selectOption('select[name="category"]', 'Each');
-    await pageA.click('button[type="submit"]');
+    // Log a private 'Each' expense
+    await page.fill('input[placeholder="e.g. Uber, Pão de Açúcar"]', 'Secret Gift');
+    await page.fill('input[type="number"]', '100');
+    await page.selectOption('select', 'Each');
+    // Click private toggle
+    await page.click('input[type="checkbox"]');
+    await page.click('button:has-text("Log Expense")');
 
-    // Verify it is masked for Partner B
-    // They should see the total for 'Each' updated but not the itemized details
-    await expect(pageB.locator('.expense-list')).not.toContainText('Secret Gift');
-    await expect(pageB.locator('.category-each-total')).toContainText('$100');
-    await expect(pageB.locator('.category-each-details')).toContainText('Private Expense');
-
-    // Verify Partner A can see their own private details
-    await expect(pageA.locator('.expense-list')).toContainText('Secret Gift');
+    // Verify it is visible for current user (Maria)
+    await expect(page.locator('table')).toContainText('Secret Gift');
+    
+    // Switch user to Pedro
+    // The user switcher is on the Dashboard tab
+    await page.click('text="Dashboard"');
+    await page.click('button:has-text("Pedro (Partner)")');
+    
+    // Navigate back to budget tab
+    await page.click('text="Budget Tracker"');
+    
+    // Verify it is masked for Pedro
+    await expect(page.locator('table')).not.toContainText('Secret Gift');
+    await expect(page.locator('table')).toContainText("Private 'Maria' Allowance Item");
   });
 });

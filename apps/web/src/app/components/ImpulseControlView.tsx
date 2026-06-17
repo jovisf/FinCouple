@@ -172,7 +172,7 @@ export function ImpulseControlView({
               <AlertTriangle className="w-5 h-5" />
               <CardTitle className="text-lg">Log Impulse Danger</CardTitle>
             </div>
-            <CardDescription>Considering a splurge item? Log it here to start the 48-hour cooler clock.</CardDescription>
+            <CardDescription className="text-white">Considering a splurge item? Log it here to start the 48-hour cooler clock.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleAddItem} className="space-y-4">
@@ -204,7 +204,7 @@ export function ImpulseControlView({
                 </div>
               )}
 
-              <Button type="submit" className="w-full gap-2">
+              <Button type="submit" className="w-full gap-2 align-items-center">
                 <Clock className="w-4 h-4" />
                 Initiate 48-Hour Cooler
               </Button>

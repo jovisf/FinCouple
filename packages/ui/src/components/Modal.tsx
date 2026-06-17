@@ -43,7 +43,6 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-1.5 opacity-70 transition-opacity hover:opacity-100 hover:bg-muted text-muted-foreground hover:text-foreground focus:outline-none">
         <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
@@ -129,27 +128,24 @@ function Modal({ isOpen, onClose, children, title, description, className }: Mod
               />
             </DialogOverlay>
             <DialogPrimitive.Content asChild>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: "-40%", x: "-50%" }}
-                animate={{ 
-                  opacity: 1, 
-                  scale: 1, 
-                  y: "-50%", 
-                  x: "-50%",
-                  transition: { type: "spring", damping: 25, stiffness: 350 }
-                }}
-                exit={{ 
-                  opacity: 0, 
-                  scale: 0.95, 
-                  y: "-45%", 
-                  x: "-50%",
-                  transition: { duration: 0.15 } 
-                }}
-                className={cn(
-                  "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-xl sm:rounded-xl focus:outline-none",
-                  className
-                )}
-              >
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ 
+                    opacity: 1, 
+                    scale: 1, 
+                    transition: { type: "spring", damping: 25, stiffness: 350 }
+                  }}
+                  exit={{ 
+                    opacity: 0, 
+                    scale: 0.95, 
+                    transition: { duration: 0.15 } 
+                  }}
+                  className={cn(
+                    "relative grid w-full max-w-lg gap-4 border border-border bg-background p-6 shadow-xl sm:rounded-xl focus:outline-none",
+                    className
+                  )}
+                >
                 <div className="flex flex-col space-y-1.5 text-center sm:text-left font-display">
                   {title && (
                     <DialogPrimitive.Title className="text-xl font-bold leading-none tracking-tight text-foreground">
@@ -171,7 +167,8 @@ function Modal({ isOpen, onClose, children, title, description, className }: Mod
                   <span className="sr-only">Close</span>
                 </DialogPrimitive.Close>
               </motion.div>
-            </DialogPrimitive.Content>
+            </div>
+          </DialogPrimitive.Content>
           </DialogPortal>
         </Dialog>
       )}

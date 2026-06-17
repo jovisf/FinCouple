@@ -274,9 +274,9 @@ export function ReviewWizard({
               <div className="p-1.5 bg-[#7C3AED]/10 rounded-md text-[#7C3AED]">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
-              <CardTitle className="text-lg">Step 3: Joint Confirmations</CardTitle>
+              <CardTitle className="text-lg text-white">Step 3: Joint Confirmations</CardTitle>
             </div>
-            <CardDescription>
+            <CardDescription className="text-white">
               A streak is only incremented when both partners tap to confirm. 
               Supports asynchronous submissions.
             </CardDescription>

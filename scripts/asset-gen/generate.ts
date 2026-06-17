@@ -202,8 +202,6 @@ async function main() {
       fs.mkdirSync(categoryDir, { recursive: true });
     }
 
-    manifest[category] = {};
-
     for (const state of Object.keys(promptConfig[category])) {
       const prompt = promptConfig[category][state];
       const filename = `${state}.png`;
@@ -211,12 +209,17 @@ async function main() {
 
       console.log(`[Processing] ${category} -> ${state}`);
 
+      // Initialize state object if it doesn't exist in the manifest
+      if (!manifest[state]) {
+        manifest[state] = {};
+      }
+
       try {
         const imageBuffer = await callWithRetry(() => generateImageFromAPI(prompt, category, state));
         fs.writeFileSync(outputPath, imageBuffer);
         
-        // Relative path mapping in the manifest (matching required format)
-        manifest[category][state] = `assets/${category}/${filename}`;
+        // Map the asset path correctly for the compositor
+        manifest[state][category] = `assets/${category}/${filename}`;
         console.log(`[Success] Saved to ${outputPath}`);
       } catch (err: any) {
         console.error(`[Error] Failed to process ${category}/${state}:`, err.message || err);
